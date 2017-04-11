@@ -1,0 +1,42 @@
+Sizes Of DataTypes Defined in TextBook: 
+
+INT: 4 BYTES or 32 bits.
+LONG INT: 8 BYTES or 64 bits.
+SHORT: 2 BYTES
+CHAR: 1 BYTE or 8 BITS.
+
+HEX TO DECIMAL CONVERSION: 
+HEX is base 16. The greatest value is F.
+HEX DIGIT DOMAIN: 0 1 2 3 4 5 6 7 8 9 A B C D E F
+
+HEX FORMATTING: 0x126AF. The capacity of a hex value is determined by the underlying data type.
+HEX VALUE < 10 = DECIMAL VALUE. 1 = 1, 5=5, 9=9, 0 = 0
+HEX VALUE > 10 =  10 = A, 11 = B, 12 = C, 13 = D, 14 = E, 15 = F
+
+TWO'S COMPLEMENT EASY WAY: Flip the bits and add one. 
+Example: What is 2C of 8. Assume 4 bit size.
+8 = 1000 -> 2c(8) = flipBits(1000) + 0001
+                  = 0111 + 0001
+                  = 1000
+CHECK by interpreting 1000 as a signed 4 bit int:
+                  = 1000 == -2^3 + 0(2^3 + 2^2 + 2^1 + 1)
+                  = -8 !!
+
+**U2T:**
+Unsigned To 2C formula in the context of INTS and the C language:  
+
+U = unsigned Int and T = Signed INT
+U values and T values have IDENTICAL bit representations if and ONLY if {U | U < 2^(w-1) and }
+
+Why 2^(w-1)? Because the final bit in a T value is the sign bit!
+
+What if U >= 2(w)?? In that case, U2T = U - 2^W. This will NOT yield an identical unsigned value.
+
+Example: If U = 1111 then 2CU(1111) = 0000 + 0001 = T2D(0001) = +1 Umax = 1
+
+**T2U**
+
+Unsigned To 2C formula in the context of INTS and the C language:  
+
+
+
