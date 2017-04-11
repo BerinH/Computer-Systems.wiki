@@ -5,6 +5,9 @@ LONG INT: 8 BYTES or 64 bits.
 SHORT: 2 BYTES
 CHAR: 1 BYTE or 8 BITS.
 
+HEX DIGIT = 4 bits since a Hex is base 16 and since 16 UNIQUE values can be represented by 1111 !
+One byte holds 2 Hex digs. 2 bytes hold 4. nBytes hold 2 * n hex values.
+
 HEX TO DECIMAL CONVERSION: 
 HEX is base 16. The greatest value is F.
 HEX DIGIT DOMAIN: 0 1 2 3 4 5 6 7 8 9 A B C D E F
@@ -51,7 +54,7 @@ Ex: Convert -7 to 7 (U).
 
 Solution? Use 2C again: 2c(1001) = 0110 + 0001 = 0111 = 4 + 2 + 1 = 7 !!! 
 
-Converting Straight Across when given a long decimal value. 
+Converting Straight Across when given a decimal value. 
 I.E, how is the bit representation unsigned int myInt = -12345 interpreted in U format??
  Since T < 0, T != U use formula T2U(T) = 2^w + T
 
@@ -59,7 +62,13 @@ sizeOfMyInt = 4bytes == 32 bits == w
 T2U(-12345) = 2^32 + (-12345)
             = 4294954961
 
-Ex2: signed int myInt = -2, convert to 
+Ex2: signed int myInt = -2, convert to unsigned
+
+-2 = 1110
+
+Since -2 < 0, use formula: 2^w + T. w = 4 for this example.
+
+2^4 -2 = 14 = 1110. Same bit reps but different nums. Exactly as expected.
 
 
 
