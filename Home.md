@@ -1,4 +1,4 @@
-Sizes Of DataTypes Defined in TextBook: 
+Sizes Of DataTypes in CS 2nd Ed: 
 
 INT: 4 BYTES or 32 bits.
 LONG INT: 8 BYTES or 64 bits.
@@ -32,11 +32,22 @@ Why 2^(w-1)? Because the final bit in a T value is the sign bit!
 
 What if U >= 2(w)?? In that case, U2T = U - 2^W. This will NOT yield an identical unsigned value.
 
-Example: If U = 1111 then 2CU(1111) = 0000 + 0001 = T2D(0001) = +1 Umax = 1
+Example: If U = 1111 then 2CU(1111) = 0000 + 0001 = T2D(0001) = 1. Therefore 1111 , from U to T == -1 !
+Can also do: -2^3 + 2^2 + 2^1 + 1 = - 8 + 4 + 2 + 1 = -1 !!
 
 **T2U**
 
 Unsigned To 2C formula in the context of INTS and the C language:  
 
+T == U, if T >= 0. This is because all POSITIVE T values have identical representation to those in the bit 
+domain of U!!
+
+What if T < U?? 
+Ex: Convert -7 to 7 (U).
+
+(T)-7 = 1001
+(U) 1001 = 9. ABS_V(9) != ABS_V(-7)
+
+Solution? Use 2C again: 2c(1001) = 0110 + 0001 = 0111 = 4 + 2 + 1 = 7 !!! 
 
 
