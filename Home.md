@@ -42,12 +42,24 @@ Unsigned To 2C formula in the context of INTS and the C language:
 T == U, if T >= 0. This is because all POSITIVE T values have identical representation to those in the bit 
 domain of U!!
 
-What if T < U?? 
+What if T < 0?? Get ABS VAL in binary! 
+
 Ex: Convert -7 to 7 (U).
 
 (T)-7 = 1001
 (U) 1001 = 9. ABS_V(9) != ABS_V(-7)
 
 Solution? Use 2C again: 2c(1001) = 0110 + 0001 = 0111 = 4 + 2 + 1 = 7 !!! 
+
+Converting Straight Across when given a long decimal value. 
+I.E, how is the bit representation unsigned int myInt = -12345 interpreted in U format??
+ Since T < 0, T != U use formula T2U(T) = 2^w + T
+
+sizeOfMyInt = 4bytes == 32 bits == w
+T2U(-12345) = 2^32 + (-12345)
+            = 4294954961
+
+Ex2: signed int myInt = -2, convert to 
+
 
 
